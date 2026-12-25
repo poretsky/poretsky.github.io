@@ -5,7 +5,9 @@
 (require 'saveplace nil t)
 
 ;; Remember places
-(setq-default save-place t)
+(if (functionp 'save-place-mode)
+    (save-place-mode)
+  (setq-default save-place t))
 
 ;; Show archives content smartly
 (auto-compression-mode t)
